@@ -270,3 +270,19 @@ new checks (`effCanBeAutomated` follows "automatable" for all 2 037 parameters; 
 rebuilt from `180f02c` (run [45788259709](https://github.com/liotier/cadenza-CPG/actions/runs/45788259709)). Then a device run, **passed** 2026-11-26:
 ([device-run-test-build.md, §6](../device-run-test-build.md#6-run-2-the-toolchain-from-open-mpc)), which also checks on
 the MPC One what each of the six commits does.
+
+## Addendum C: the toolchain on open-mpc's `main`
+
+2026-11-29 (strategy, O20). The pull request of addendum B,
+[open-mpc/mpc-vst-plugins#1223](https://github.com/open-mpc/mpc-vst-plugins/pull/1223), was merged, then re-applied by a
+maintainer on current `main` as [#1254](https://github.com/open-mpc/mpc-vst-plugins/pull/1254) (a conflict in
+`docs/NOTES.md` that only a maintainer could resolve), merged as `4232b77`: "Cadenza can use `main` as it is now". The pin
+names open-mpc's own repository at that commit; the owner's fork is no longer needed for builds.
+
+**Verification.** At `4232b77`, every file the pull request touched is identical to the reviewed branch (`42161aa`):
+`wrapper/vst2_wrap.c`, `tools/host_test.c`, `tools/gen_vst.py`, `wrapper/engine.h`, `poc/wrapopts`, `docs/PORTING.md`, the
+skill. Against `cdf25d6`, the wrapper differs by the review's patches (the engine table under a mutex, the prefix as a
+string literal, a comment) and by open-mpc's own commits since `34b964c`. Cadenza builds for armhf with the local
+cross-compiler, code +4 bytes (the mutex); `tools/test_port.sh` passes with Cadenza's `vst.json` and with `poc/wrapopts`;
+the offline suite passes natively. After: CI; the wrapper having changed, a device run, with the first normal build after
+the tab probe's diagnostic one ([device-tab-probe.md](../device-tab-probe.md), §5).

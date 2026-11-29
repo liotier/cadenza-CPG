@@ -1,6 +1,5 @@
-# The mpc-vst-plugins toolchain this fork builds with (docs/development/specs/00-infrastructure.md, S00-D3 and addendum B):
-# the owner's fork of open-mpc, branch cadenza/toolchain: open-mpc's main at 34b964c plus the six wrapper commits of the
-# branch Cadenza 0.28.1 was built with (Shrekage2024/mpc-vst-plugins chordseq/open-mpc at 8fbeffc). Read by both
-# workflows; moving it is one edit here. The branch only grows, so every commit named here stays fetchable.
-repo=liotier/mpc-vst-plugins
-ref=cdf25d61be2485f18abb8a3e9532f99aff1b782e
+# The mpc-vst-plugins toolchain this fork builds with (docs/development/specs/00-infrastructure.md, S00-D3 and addenda B
+# and C): open-mpc's main, which carries since #1223 (re-applied as #1254) the six wrapper commits of the branch Cadenza
+# 0.28.1 was built with, and the five options vst/vst.json turns on. Read by both workflows; moving it is one edit here.
+repo=open-mpc/mpc-vst-plugins
+ref=4232b774e57951ee7d517cd42548f4b23eb62821

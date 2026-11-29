@@ -145,9 +145,10 @@ into the Claude branch. A new Claude session is told to continue on the existing
   message holds `[test build]`, and on every push of a `release/*` branch.
 - A draft is named by the version: test builds of one version replace each other's draft until a device run passes;
   then `versions.json` moves to the next version, so that the passed build's draft stays as it was (§4.5, decision 33).
-- The toolchain: [.github/toolchain](../../.github/toolchain) names the owner's fork of open-mpc, branch
-  `cadenza/toolchain` (O18; [spec 00, addendum B](specs/00-infrastructure.md#addendum-b-the-toolchain-from-open-mpc)).
-  The branch only grows; the pin moves deliberately, each move followed by CI and, when the wrapper changed, a device run.
+- The toolchain: [.github/toolchain](../../.github/toolchain) names open-mpc's own repository, `main` at `4232b77`, which
+  carries the wrapper options since the pull request was merged (O18, O20; [spec 00, addenda B and
+  C](specs/00-infrastructure.md#addendum-c-the-toolchain-on-open-mpcs-main)). The pin moves deliberately, each move
+  followed by CI and, when the wrapper changed, a device run.
 - MPC OS 3.9.1 and earlier (decision 31): both packages are still built, as upstream builds them, but the fork's device
   runs are on 3.10.1 and nothing is added for the older route.
 
@@ -340,7 +341,7 @@ None at present (2026-11-26). The next ones come with specifications 06 and 07, 
 |---|---|---|---|
 | O2 | No release branch for now: "Parties interested in development will know to look for a branch... No need to change Main yet. Let's continue with that single branch: later when the project stabilize, actual feature branches will be useful - but for now we are quite opportunistic. Do bump version in metadata and record version bumps in commits." The version moves after each passed device run, in a commit that says so | 2026-11-26 | study, decision 33; §4.2, §4.5 |
 | O10 | The skin budget, after the memory probe: "we have been overly prudent with bitmaps. [...] whatever icons and graphical elements we add are none of that. So, let's prioritize optimizing for user interaction." The gauge goes to 160 MB as a tripwire against accidents ("wantonly plastering high definition images everywhere is a bad idea"); principle 10 | 2026-11-26 | study, decision 32; [device-memory-probe.md, §4](device-memory-probe.md#4-results); `vst/budget.json` |
-| O20 | The six wrapper options offered to open-mpc: "Sure, @ Schrey" (the author mentioned), the text rearranged for open-mpc's maintainers at the owner's request, then submitted by the owner as [open-mpc/mpc-vst-plugins#1223](https://github.com/open-mpc/mpc-vst-plugins/pull/1223), from the fork's `wrapper-options` branch | 2026-11-26 | [upstream/open-mpc-wrapper-options.md](upstream/open-mpc-wrapper-options.md); [upstream-relations.md](upstream-relations.md), B3 |
+| O20 | The six wrapper options offered to open-mpc: "Sure, @ Schrey" (the author mentioned), the text rearranged for open-mpc's maintainers at the owner's request, then submitted by the owner as [open-mpc/mpc-vst-plugins#1223](https://github.com/open-mpc/mpc-vst-plugins/pull/1223). After one review (a test port, the prefix as a string literal, the engine table's retry kept), merged on 2026-11-29, re-applied on current `main` as #1254 (`4232b77`); the pin now names open-mpc's `main` | 2026-11-26 | [upstream/open-mpc-wrapper-options.md](upstream/open-mpc-wrapper-options.md); [upstream-relations.md](upstream-relations.md), B3 |
 | O18 | The toolchain from its origin: the owner forked open-mpc's repository ([liotier/mpc-vst-plugins](https://github.com/liotier/mpc-vst-plugins)); its branch `cadenza/toolchain` holds open-mpc's `main` at `34b964c` plus the author's six wrapper commits, the same patch; `.github/toolchain` names it. Measured before the move: Cadenza builds (+8 KB of data, open-mpc's per-parameter `automatable` field) and the offline suite passes; CI run 34 green (662 KB); run 2 on the device passed, 2026-11-26 ([device-run-test-build.md, §6](device-run-test-build.md#6-run-2-the-toolchain-from-open-mpc)) | 2026-11-26 | [spec 00, addendum B](specs/00-infrastructure.md#addendum-b-the-toolchain-from-open-mpc); study, decision 30 |
 | O17 | A1, the two packages naming the plugin file differently: "ok" to a paragraph in the design note, for the author's install notes, rather than an issue | 2026-11-26 | [upstream-relations.md, §3](upstream-relations.md#3-offers-to-the-author) |
 | Decision 31 | MPC OS 3.9.1 and earlier kept but not catered for: nothing removed ("we remain upstream-friendly"), nothing added for them; the fork's device runs are on 3.10.1 | 2026-11-26 | study, decision 31 |
@@ -383,7 +384,7 @@ In order:
 8. **Working with upstream** (decisions 29 to 31, [upstream-relations.md, §5](upstream-relations.md#5-order)): the
    README's notice (done on this branch); the toolchain from open-mpc (O18: the fork made, the branch pushed, the pin
    moved; CI green; run 2 on the device passed, [§6](device-run-test-build.md#6-run-2-the-toolchain-from-open-mpc)); then
-   the six wrapper options offered to open-mpc (O20, submitted: [open-mpc/mpc-vst-plugins#1223](https://github.com/open-mpc/mpc-vst-plugins/pull/1223)); the design note (A3) with specifications 06 and 07, holding A1 (O17); the
+   the six wrapper options offered to open-mpc (O20: merged, 2026-11-29; the pin on open-mpc's `main`); the design note (A3) with specifications 06 and 07, holding A1 (O17); the
    question at M3 (O19).
 
 ## 10. Risks
@@ -448,4 +449,5 @@ polymeter, the Chord Matcher (study, §7).
   not catered for). Then run 2 passed on the device: O20 decidable now, then taken (the pull request submitted). Then the memory probe's
   first run: O10 decidable now, with the device's figures, then taken (decision 32: a tripwire at 160 MB, principle 10,
   interaction first). Then O2 taken: no release branch for now, `main` left as it is, the version bumped after each passed
-  device run (decision 33); lesson 17 (BusyBox); the tab-switch probe and its diagnostic build.
+  device run (decision 33); lesson 17 (BusyBox); the tab-switch probe and its diagnostic build. Then the open-mpc pull
+  request merged (O20): the pin on open-mpc's `main`.
