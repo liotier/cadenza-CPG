@@ -19,7 +19,7 @@ study's [decision log](cpg-integration-study.md#10-decision-log).
 | [device-tab-probe.md](device-tab-probe.md) | run 1, 2026-11-26: 0.1 s a switch on the light tabs, 0.3 to 0.4 s on the dense ones | What a tab switch costs MPC (main-thread CPU, the filmstrip cache), read over root SSH by `tools/dev/mpc_tabprobe.sh`: where to gain latency (principle 10) |
 | [device-run-test-build.md](device-run-test-build.md) | run 1 passed, 2026-11-25 | The device run of the test build (O1): where to get it, how to swap it for the official plugin and back, the checks with their expected chord names |
 | [upstream-relations.md](upstream-relations.md) | plan, 2026-11-26 | Working with upstream (decisions 29 and 30): what is offered to Cadenza's author, in what order and form; what keeps the fork's builds sound (the toolchain from open-mpc, its origin; the README's notice) |
-| [upstream/](upstream/README.md) | the CPG's spec 18 implemented there; an issue for Cadenza drafted, on hold | Documents written for other repositories: the CPG's spec 18, row 4 the same in every key; an issue for Cadenza's repository, its two packages naming the plugin file differently |
+| [upstream/](upstream/README.md) | two drafts: a follow-up for open-mpc, to open; the issue for Cadenza, on hold | Documents written for other repositories, while they are drafts; once submitted, the submission is the reference and the index links the draft's last version (the CPG's spec 18; open-mpc #1223, its review answer, #1273) |
 | [device-test-pads.md](device-test-pads.md) | closed after three runs; findings kept | Whether the MPC One's hardware pads (and notes in Cadenza's own clip) reach Cadenza: a stage without code, a stage with a diagnostic build, a results table |
 
 Conventions:

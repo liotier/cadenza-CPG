@@ -263,7 +263,7 @@ All pass.
 ### 8.4 Found while building: two questions for the owner, answered
 
 **O15. The CPG's row 4 depends on the key.** *Answered (owner, 2026-11-24): "clearly fix it in the CPG"; specified for
-its repository in [upstream/cpg-18-row4-key-invariance.md](../upstream/cpg-18-row4-key-invariance.md), which measures the
+its repository as the CPG's [spec 18](https://github.com/liotier/AkaiMPC/blob/main/AkaiMPCChordProgressionGenerator/docs/improvements/18-row4-key-invariance.md), which measures the
 defect over all six styles (1 175 of 12 144 variants) and fixes it by reading roots from each pad's `degree`. Implemented in
 the CPG as specified (`a0a6bf6`, merged as `5f091e7`), its measurements matching the specification's. The submodule moved
 to `5f091e7`: the table's diff is the eleven Classic palettes in C of the specification's appendix, each in row 4 only;
