@@ -84,7 +84,10 @@ the [device run](device-run-test-build.md#3-checks)).
    ([device-run-test-build.md, §6](device-run-test-build.md#6-run-2-the-toolchain-from-open-mpc)).
 3. A3, the design note, alongside specifications 06 and 07.
 4. O20, B3: submitted 2026-11-26 ([open-mpc/mpc-vst-plugins#1223](https://github.com/open-mpc/mpc-vst-plugins/pull/1223)),
-   one review answered, merged 2026-11-29; the pin on open-mpc's `main`. The
+   one review answered, merged 2026-11-29; the pin on open-mpc's `main`.
+5. The follow-up the maintainer invited: `ECHO_GUARD_POLLED_ONLY` as open-mpc's default, unpolled tiles debounced on Gen2
+   only, opened as [open-mpc/mpc-vst-plugins#1273](https://github.com/open-mpc/mpc-vst-plugins/pull/1273) (2026-11-30);
+   the owner follows it and brings the review here. Cadenza, an armv7 build, is unaffected. The
    owner follows it on GitHub and brings the review here: this session cannot subscribe to it (open-mpc's repository is
    not reachable from it), and reads the pull request's public page when the owner asks.
 5. A4 at milestone M3.
