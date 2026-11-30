@@ -87,7 +87,8 @@ the [device run](device-run-test-build.md#3-checks)).
    one review answered, merged 2026-11-29; the pin on open-mpc's `main`.
 5. The follow-up the maintainer invited: `ECHO_GUARD_POLLED_ONLY` as open-mpc's default, unpolled tiles debounced on Gen2
    only, opened as [open-mpc/mpc-vst-plugins#1273](https://github.com/open-mpc/mpc-vst-plugins/pull/1273) (2026-11-30);
-   the owner follows it and brings the review here. Cadenza, an armv7 build, is unaffected. The
+   merged the same day; its two optional follow-ups (the Gen2 debounce on aarch64 Linux only, a header comment) drafted as a
+   small pull request from `tile-debounce-linux`. Cadenza, an armv7 build, is unaffected by either. The
    owner follows it on GitHub and brings the review here: this session cannot subscribe to it (open-mpc's repository is
    not reachable from it), and reads the pull request's public page when the owner asks.
 5. A4 at milestone M3.
