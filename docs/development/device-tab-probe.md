@@ -1,6 +1,6 @@
 # MPC tab-switch probe
 
-Status: procedure, 2026-11-26; run 1 on 2026-11-26 (§4). The owner sees each tab draw after a switch, slowly enough to notice:
+Status: procedure, 2026-11-26; run 1 on 2026-11-26 (§4); run 2, the diagnostic build, on 2026-12-03 (§5.1). The owner sees each tab draw after a switch, slowly enough to notice:
 "not annoyingly so, but [...] lower latency could be useful". This probe measures, on the MPC One, what a switch costs
 MPC and where, so that any change to the skin aims at the actual cost (strategy, principle 10: interaction first).
 
@@ -167,3 +167,37 @@ less the idle background blurs it. Each switch starts from PLAY, so that the pag
 
 How it will be read: BNODOT's saving over BASS is the meters' share, BMAIN's the hidden views', BNOQ's the Q-Links'; the
 three need not add up. `open-on-bass` against `to-bass` says whether opening the window costs less than switching tabs.
+
+### 5.1 Run 2 results
+
+**2026-12-03**, by the owner: MPC One, MPC OS 3.10.1, the diagnostic build `fd4389c`, transport stopped. The log:
+[measurements/mpc-tabprobe-2026-12-03.csv](measurements/mpc-tabprobe-2026-12-03.csv): one whole run of the plan (`diag`)
+and the first switches of a partial one, both counted. MPC's main thread used 22.4 ms a second at rest (the session's
+seven idle lines, 186.5 s); each step's cost is its main-thread time less that over its wall time. The owner redid
+`to-bnodot-2` twice (`r`): the two redone measures are counted, the first set aside. No filmstrip was written at any step.
+
+| Switch from PLAY to | Lines | Main thread, net: median (range), samples |
+|---|---|---|
+| BASS | 577 | 390 ms (351 to 602), 6 |
+| BNODOT: BASS without its 226 meters | 351 | 242 ms (137 to 352), 5 |
+| BMAIN: BASS's BASS view only | 116 | 148 ms (110 to 365), 4 |
+| BNOQ: BASS without its Q-Links | 577 | 501 ms (369 to 611), 3 |
+| PLAY (from each of the others) | 29 | 135 ms (32 to 163), 17 |
+| Closing the window on BASS, then opening it again through Program Edit | | 394 ms and 461 ms, 2 each |
+
+**What it shows.**
+
+1. **The hidden views are the larger share.** BMAIN, which holds only what the BASS view shows, costs 148 ms, close to
+   PLAY's 135: about 240 of BASS's 390 ms go to building views that are not shown. MPC builds every view of a tab at a
+   switch, shown or not.
+2. **The meters are the next share.** BNODOT, BASS without its dots, saves about 150 ms (0.6 to 0.7 ms a meter); most of
+   BASS's meters are in its hidden views, so the two shares overlap and need not add up.
+3. **Q-Links cost nothing measurable.** BNOQ is no cheaper than BASS (its three samples are, if anything, higher: noise).
+4. **About 130 ms is the floor of any switch.** PLAY, with 29 lines, and BMAIN, with 116, cost about the same.
+5. **Opening the window on BASS costs the main thread no less than switching to BASS** (461 against 390 ms). If it feels
+   quicker, it is in how the screen appears, not in MPC's work; which tab the window opened on was not recorded.
+
+**Where that leaves the remedy** (principle 10): the lever is what each tab carries in views it does not show, then its
+meters. A tab whose rarer views (browsers, the bar editor, COPY TO...) lived elsewhere would switch in about 150 ms
+instead of 400; fewer or lighter dot meters would save up to 150 ms more. Both are design choices for the owner (strategy,
+§8), not fixes: they change where things are on screen.

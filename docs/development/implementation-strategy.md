@@ -325,7 +325,9 @@ for the record below it, and the ones concerning the integration as a whole go t
 
 ### 8.1 Decidable now
 
-None at present (2026-11-26). The next ones come with specifications 06 and 07, and with the tab-switch probe's second run.
+| # | Decision | Options | Rests on | Informs | Needed before |
+|---|---|---|---|---|---|
+| O21 | Tab-switch latency ([device-tab-probe.md, §5.1](device-tab-probe.md#51-run-2-results)): a switch to a dense tab costs MPC's main thread about 0.4 s, of which about 0.24 s builds views the tab does not show and up to 0.15 s its dot meters; a tab with only its shown view would switch in about 0.15 s. What to change | move the rarer views (browsers, the bar editors, COPY TO...) out of the dense tabs, into tabs of their own (recommended: the larger share, and the same rule then guides specs 06 and 07); lighter dots (fewer meters); both; neither | run 2 of the tab probe (2026-12-03) | specs 06 and 07: where the palette browser and the palette in the bar editor live, since every view a tab carries slows every switch to it | specs 06 and 07 |
 
 ### 8.2 Depend on a further step or event
 
@@ -379,8 +381,8 @@ In order:
 6. **M2 is reached:** the MPC memory probe over root SSH (run 2026-11-26: the device does not bind the skin), the skin
    budget (O10, taken: a tripwire at 160 MB, interaction first), the design note to the author (specs 01 to
    05's "other front ends" sections hold its material), then specifications 06 and 07.
-7. **Tab-switch latency** (principle 10): the owner sees each tab draw after a switch; the tab-switch probe over root SSH
-   ([device-tab-probe.md](device-tab-probe.md)) measures where MPC spends that time before any change to the skin.
+7. **Tab-switch latency** (principle 10): measured (runs 1 and 2 of [device-tab-probe.md](device-tab-probe.md)): MPC
+   builds every view of a tab at a switch, shown or not; the remedy is O21's.
 8. **Working with upstream** (decisions 29 to 31, [upstream-relations.md, §5](upstream-relations.md#5-order)): the
    README's notice (done on this branch); the toolchain from open-mpc (O18: the fork made, the branch pushed, the pin
    moved; CI green; run 2 on the device passed, [§6](device-run-test-build.md#6-run-2-the-toolchain-from-open-mpc)); then

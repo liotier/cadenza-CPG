@@ -1,0 +1,61 @@
+# MPC One, MPC OS 3.10.1, the owner's project, the diagnostic build fd4389c (BASS and three copies: BNODOT, BMAIN, BNOQ), transport stopped
+# (docs/development/device-tab-probe.md, section 5). Three runs: two aborted after their idle step, one partial (typed labels), one whole (plan diag).
+# 2026-12-03T11:15:47Z pid 310 (MPC 3 Main), CLK_TCK 100, kernel 6.18.44-az01-2026-08-10-rt6
+label,wall_ms,main_cpu_ms,mpc_cpu_ms,top_threads_ms,filmstrip_files_added,filmstrip_kb_added
+idle,32490,700,14980,Audio_Processin:4650 AudioWorker1:4520 AudioWorker0:2480,0,0
+# 2026-12-03T11:19:00Z pid 310 (MPC 3 Main), CLK_TCK 100, kernel 6.18.44-az01-2026-08-10-rt6
+label,wall_ms,main_cpu_ms,mpc_cpu_ms,top_threads_ms,filmstrip_files_added,filmstrip_kb_added
+idle,2520,60,1230,Audio_Processin:390 AudioWorker1:360 AudioWorker0:200,0,0
+# 2026-12-03T11:19:49Z pid 310 (MPC 3 Main), CLK_TCK 100, kernel 6.18.44-az01-2026-08-10-rt6
+label,wall_ms,main_cpu_ms,mpc_cpu_ms,top_threads_ms,filmstrip_files_added,filmstrip_kb_added
+idle,1060,30,550,Audio_Processin:190 AudioWorker1:160 AudioWorker0:80,0,0
+# 2026-12-03T11:20:10Z pid 310 (MPC 3 Main), CLK_TCK 100, kernel 6.18.44-az01-2026-08-10-rt6
+label,wall_ms,main_cpu_ms,mpc_cpu_ms,top_threads_ms,filmstrip_files_added,filmstrip_kb_added
+idle,33550,700,15470,Audio_Processin:4800 AudioWorker1:4680 AudioWorker0:2580,0,0
+# 2026-12-03T11:21:39Z pid 310 (MPC 3 Main), CLK_TCK 100, kernel 6.18.44-az01-2026-08-10-rt6
+label,wall_ms,main_cpu_ms,mpc_cpu_ms,top_threads_ms,filmstrip_files_added,filmstrip_kb_added
+idle,96260,2180,44420,Audio_Processin:13670 AudioWorker1:13370 AudioWorker0:7340,0,0
+to-bass-1,5770,480,3090,Audio_Processin:870 AudioWorker1:810 MPC_3_Main:480,0,0
+to-play,4960,250,2480,Audio_Processin:750 AudioWorker1:690 AudioWorker0:380,0,0
+to-bnodot-1,4820,340,2540,Audio_Processin:710 AudioWorker1:690 AudioWorker0:390,0,0
+to-play,4410,190,2200,Audio_Processin:660 AudioWorker1:630 AudioWorker0:350,0,0
+to-bmain-1,7350,530,3850,Audio_Processin:1090 AudioWorker1:1020 AudioWorker0:570,0,0
+to-play,4240,230,2170,Audio_Processin:660 AudioWorker1:610 AudioWorker0:330,0,0
+# 2026-12-03T11:49:49Z pid 310 (MPC 3 Main), CLK_TCK 100, kernel 6.18.44-az01-2026-08-10-rt6, plan diag
+label,wall_ms,main_cpu_ms,mpc_cpu_ms,top_threads_ms,filmstrip_files_added,filmstrip_kb_added
+idle,10540,240,4930,Audio_Processin:1540 AudioWorker1:1460 AudioWorker0:810,0,0
+to-bass-1,8370,540,4330,Audio_Processin:1240 AudioWorker1:1200 AudioWorker0:660,0,0
+to-play,5080,250,2560,Audio_Processin:760 AudioWorker1:720 AudioWorker0:410,0,0
+to-bnodot-1,6150,380,3150,Audio_Processin:920 AudioWorker1:860 AudioWorker0:470,0,0
+to-play,5180,210,2570,Audio_Processin:780 AudioWorker1:740 AudioWorker0:410,0,0
+to-bmain-1,8460,300,4110,Audio_Processin:1250 AudioWorker1:1200 AudioWorker0:660,0,0
+to-play,4580,170,2250,Audio_Processin:700 AudioWorker1:650 AudioWorker0:360,0,0
+to-bnoq-1,5410,490,2980,Audio_Processin:810 AudioWorker1:780 MPC_3_Main:490,0,0
+to-play,3920,250,2050,Audio_Processin:600 AudioWorker1:550 AudioWorker0:310,0,0
+to-bass-2,5950,540,3260,Audio_Processin:890 AudioWorker1:850 MPC_3_Main:540,0,0
+to-play,6670,290,3270,Audio_Processin:990 AudioWorker1:930 AudioWorker0:520,0,0
+to-bnodot-2,7120,950,4200,Audio_Processin:1080 AudioWorker1:1020 MPC_3_Main:950,0,0
+to-bnodot-2-again,10380,370,5030,Audio_Processin:1520 AudioWorker1:1470 AudioWorker0:800,0,0
+to-bnodot-2-again,5900,420,3090,Audio_Processin:890 AudioWorker1:830 AudioWorker0:460,0,0
+to-play,4810,220,2410,Audio_Processin:730 AudioWorker1:690 AudioWorker0:380,0,0
+to-bmain-2,4800,240,2400,Audio_Processin:720 AudioWorker1:660 AudioWorker0:380,0,0
+to-play,4280,170,2130,Audio_Processin:650 AudioWorker1:610 AudioWorker0:350,0,0
+to-bnoq-2,4880,610,2840,Audio_Processin:750 AudioWorker1:710 MPC_3_Main:610,0,0
+to-play,4350,260,2230,Audio_Processin:670 AudioWorker1:610 AudioWorker0:340,0,0
+to-bass-3,3530,560,2220,MPC_3_Main:560 Audio_Processin:550 AudioWorker1:510,0,0
+to-play,3250,210,1720,Audio_Processin:510 AudioWorker1:460 AudioWorker0:260,0,0
+to-bnodot-3,4830,460,2690,Audio_Processin:730 AudioWorker1:700 MPC_3_Main:460,0,0
+to-play,4020,210,2040,Audio_Processin:620 AudioWorker1:570 AudioWorker0:320,0,0
+to-bmain-3,5660,290,2870,Audio_Processin:850 AudioWorker1:800 AudioWorker0:450,0,0
+to-play,3190,150,1640,Audio_Processin:490 AudioWorker1:460 AudioWorker0:250,0,0
+to-bnoq-3,7110,770,3990,Audio_Processin:1080 AudioWorker1:1000 MPC_3_Main:770,0,0
+to-play,6590,180,3170,Audio_Processin:970 AudioWorker1:950 AudioWorker0:520,0,0
+to-bass-c1,4380,700,2730,MPC_3_Main:700 Audio_Processin:680 AudioWorker1:620,0,0
+close-on-bass-1,4230,500,2460,Audio_Processin:650 AudioWorker1:610 MPC_3_Main:500,0,0
+open-on-bass-1,5190,580,2970,Audio_Processin:800 AudioWorker1:730 MPC_3_Main:580,0,0
+to-play,4530,250,2320,Audio_Processin:690 AudioWorker1:660 AudioWorker0:360,0,0
+to-bass-c2,3450,450,2040,Audio_Processin:540 AudioWorker1:490 MPC_3_Main:450,0,0
+close-on-bass-2,3420,460,2050,Audio_Processin:540 AudioWorker1:500 MPC_3_Main:460,0,0
+open-on-bass-2,3650,540,2270,Audio_Processin:580 MPC_3_Main:540 AudioWorker1:520,0,0
+to-play,3040,220,1620,Audio_Processin:470 AudioWorker1:430 AudioWorker0:240,0,0
+idle-2,10530,280,5010,Audio_Processin:1520 AudioWorker1:1490 AudioWorker0:820,0,0
