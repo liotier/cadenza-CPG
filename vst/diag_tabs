@@ -1,0 +1,1 @@
+pages   # fork, diagnostic: while this file exists, vst/make_skin.py adds BLIVE and BPAGED (docs/development/device-tab-probe.md, section 6). Never in a release.

@@ -43,8 +43,8 @@ thread and of the whole process, the three busiest threads by name, and the file
 cache. The wall time between your two Enters is yours: read the CPU times. At the start prompt, `s` and Enter skips a
 step, `r` and Enter measures the previous one again (as `<label>-again`, for a step that went wrong), `q` and Enter ends.
 
-The plan is the probe's argument: `diag`, the default, is run 2's (§5); `tabs` is run 1's (§3); a file of lines
-`label|what to do|seconds` (seconds only for an idle step) makes any other.
+The plan is the probe's argument: `pages`, the default, is run 3's (§6); `copies` (or `diag`) is run 2's (§5); `tabs` is
+run 1's (§3); a file of lines `label|what to do|seconds` (seconds only for an idle step) makes any other.
 
 ```bash
 scp tools/dev/mpc_tabprobe.sh root@<mpc-ip>:/tmp/
@@ -150,7 +150,7 @@ show, and a tap on one acts on BASS. The skin gauge reads more than usual (each 
 why this build's budget is raised for it alone.
 
 Before starting: transport **stopped**; on BASS, its BASS view (as `bass-bass` in run 1), so that BMAIN shows what BASS
-shows; then PLAY. Run the probe with no argument (`sh /tmp/mpc_tabprobe.sh`): its default plan, `diag`, walks the 34
+shows; then PLAY. Run the probe as `sh /tmp/mpc_tabprobe.sh copies`: that plan (then the default, `diag`) walks the 34
 steps below, showing each. **Press the second Enter as soon as the page has drawn** (2 to 3 s): the shorter the step, the
 less the idle background blurs it. Each switch starts from PLAY, so that the page left is always the same light one.
 
@@ -201,3 +201,38 @@ seven idle lines, 186.5 s); each step's cost is its main-thread time less that o
 meters. A tab whose rarer views (browsers, the bar editor, COPY TO...) lived elsewhere would switch in about 150 ms
 instead of 400; fewer or lighter dot meters would save up to 150 ms more. Both are design choices for the owner (strategy,
 §8), not fixes: they change where things are on screen.
+
+## 6. Run 3: MPC's nested pages for live and preparation work
+
+The owner's proposal (O21, 2026-12-03): keep in the main tabs what is played live, and put preparation work a short
+step away, so that moving between live pages is always one tap. MPC has a mechanism for it, nested pages: a tab can hold
+several sub-pages, each with its own Q-Links, moved between by MPC's own navigation (arrows or dots in its tab strip). In
+the skin file each sub-page is a separate component tree, so MPC may build only the one shown; unknown, as is whether
+per-page content (the toolchain's `banks=`) works on a device: open-mpc has tried it offline only.
+
+A diagnostic test build, version `0.28.1-cpg.1-diag` (its own draft, so `0.28.1-cpg.1`'s normal draft stays for the
+device run of [device-run-test-build.md, §7](device-run-test-build.md#7-run-3-the-normal-build-on-open-mpcs-main)), adds two tabs after GLOBAL
+(`vst/diag_tabs` holding `pages`):
+
+| Tab | Lines | What it is |
+|---|---|---|
+| BASS | 577 | the reference |
+| BLIVE | 183 | BASS's live views only: the lines with no `when=`, and those of the BASS view (`bview:Bass`, `yview:Bass`) and of JAM (`bview:Jam`) |
+| BPAGED | 578 | all of BASS on two sub-pages: LIVE (those live views, 145 lines) and PREP (every other view, 394 lines), the 38 lines common to both |
+
+Install it as before (the armv7 zip's `portable` folder); GLOBAL's mark ends in `DIAG`. Before starting: transport
+**stopped**; on BASS, its BASS view; then PLAY. Run `sh /tmp/mpc_tabprobe.sh` (its default plan, `pages`): idle, then
+three times over: PLAY to BASS, to BLIVE, to BPAGED, BPAGED's PREP page and back to LIVE, each from PLAY; idle again.
+
+Worth noting besides the figures (a photograph will do): how MPC's tab strip shows seven tabs, and how it shows BPAGED's
+two sub-pages (names, arrows, dots), and whether each sub-page shows what it should (LIVE: the BASS view; PREP: the
+common header only, until a preparation view is chosen).
+
+How it will be read:
+
+- **BPAGED's LIVE page costs about what BLIVE does** (about 0.18 s, against BASS's 0.39): MPC builds only the sub-page
+  shown, and nested pages can carry the preparation work at no cost to the live page.
+- **BPAGED's LIVE page costs about what BASS does**: MPC builds all of a tab's sub-pages; the preparation work must go to
+  tabs of its own.
+- **The arrow to PREP** gives the cost of reaching preparation work: a sub-page switch.
+

@@ -7,12 +7,12 @@
 # /tmp/mpc-tabprobe.csv. The wall time between the Enters is yours, not MPC's: read the CPU times.
 # At the start prompt: Enter starts the step, s skips it, r measures the previous step again (label "<label>-again"), q ends.
 #   scp tools/dev/mpc_tabprobe.sh root@<mpc>:/tmp/ && ssh -t root@<mpc> sh /tmp/mpc_tabprobe.sh [PLAN]
-# PLAN: diag (default: the diagnostic build's run, device-tab-probe.md section 5), tabs (each tab and BASS's views, section 3), or a
-# file of lines "label|what to do|seconds", seconds only for a self-timed idle step.
+# PLAN: pages (default: the nested-pages diagnostic build, device-tab-probe.md section 6), copies (alias diag: BASS's three copies,
+# section 5), tabs (each tab and BASS's views, section 3), or a file of lines "label|what to do|seconds", seconds only for an idle step.
 # PID=<pid> probes another process (for trying the script anywhere: PID=$$ sh mpc_tabprobe.sh); FS=<dir> another cache folder.
 out=/tmp/mpc-tabprobe.csv
 fs=${FS:-/var/tmp/filmstrips}
-plan=${1:-diag}
+plan=${1:-pages}
 pid=${PID:-$(pidof MPC 2>/dev/null | cut -d' ' -f1)}
 [ -n "$pid" ] && [ -r "/proc/$pid/stat" ] || { echo "mpc_tabprobe: no MPC process (pidof MPC); PID=<pid> to name one" >&2; exit 1; }
 hz=$(getconf CLK_TCK 2>/dev/null || echo 100)   # BusyBox has no getconf: Linux reports these in 1/100 s (USER_HZ)
@@ -47,6 +47,18 @@ plan_diag() {   # device-tab-probe.md, section 5: BASS and its three diagnostic 
   done
   echo "idle-2|touch nothing|10"
 }
+plan_pages() {   # device-tab-probe.md, section 6: BASS, BLIVE (its live views only) and BPAGED (LIVE and PREP sub-pages), each from PLAY
+  echo "idle|touch nothing|10"
+  for k in 1 2 3; do
+    echo "to-bass-$k|tap BASS|"; echo "to-play|tap PLAY|"
+    echo "to-blive-$k|tap BLIVE|"; echo "to-play|tap PLAY|"
+    echo "to-bpaged-$k|tap BPAGED (it should open on its LIVE page)|"
+    echo "to-prep-$k|on BPAGED, go to its PREP page (MPC's arrow or the page's name)|"
+    echo "to-live-$k|go back to its LIVE page|"
+    echo "to-play|tap PLAY|"
+  done
+  echo "idle-2|touch nothing|10"
+}
 plan_tabs() {   # device-tab-probe.md, section 3: each tab, BASS again and its views, the window
   echo "idle|touch nothing|10"
   echo "to-chords|tap CHORDS|"; echo "to-bass|tap BASS|"; echo "to-melody|tap MELODY|"; echo "to-global|tap GLOBAL|"
@@ -58,9 +70,10 @@ plan_tabs() {   # device-tab-probe.md, section 3: each tab, BASS again and its v
 }
 steps=/tmp/mpc-tabprobe.plan
 case "$plan" in
-  diag) plan_diag > "$steps" ;;
+  pages) plan_pages > "$steps" ;;
+  copies|diag) plan_diag > "$steps" ;;
   tabs) plan_tabs > "$steps" ;;
-  *) [ -r "$plan" ] || { echo "mpc_tabprobe: no plan '$plan' (diag, tabs or a file)" >&2; exit 1; }; grep -v '^#' "$plan" > "$steps" ;;
+  *) [ -r "$plan" ] || { echo "mpc_tabprobe: no plan '$plan' (pages, copies, tabs or a file)" >&2; exit 1; }; grep -v '^#' "$plan" > "$steps" ;;
 esac
 total=$(grep -c . "$steps")
 

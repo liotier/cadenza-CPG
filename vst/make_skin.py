@@ -2179,11 +2179,16 @@ def layout():
     return "\n".join(o)
 
 
-# fork, diagnostic builds only: with a file vst/diag_tabs present, three copies of BASS follow GLOBAL, each without one suspect of the
-# tab-switch cost (docs/development/device-tab-probe.md, §5): BNODOT without its meters (the dots), BMAIN without its other views (only
-# the lines with no when= and those of bview:Bass and yview:Bass), BNOQ without its Q-Links. The mark on GLOBAL ends in DIAG. Never in a
-# release: the file is added for one test build and removed after.
+# fork, diagnostic builds only, while a file vst/diag_tabs exists (docs/development/device-tab-probe.md): never in a release, the file
+# is added for one test build and removed after. The mark on GLOBAL ends in DIAG. The file's first word picks the set:
+# - copies (section 5): three copies of BASS after GLOBAL, each without one suspect of the tab-switch cost: BNODOT without its meters
+#   (the dots), BMAIN without its other views (only the lines with no when= and those of bview:Bass and yview:Bass), BNOQ without its
+#   Q-Links;
+# - pages (section 6): MPC's nested pages (sub-pages) tried for live and preparation work: BLIVE, BASS's live views only (the lines with
+#   no when= and those of bview:Bass, yview:Bass and bview:Jam), and BPAGED, all of BASS on two sub-pages, LIVE (those live views) and
+#   PREP (every other view), by the toolchain's banks= (tools/shadow_skin.py).
 DIAG = os.path.exists(os.path.join(HERE, "diag_tabs"))
+DIAG_SET = ((open(os.path.join(HERE, "diag_tabs")).read().split("#", 1)[0].split() or ["copies"])[0] if DIAG else None)
 
 
 def diag_tabs(conf):
@@ -2198,6 +2203,21 @@ def diag_tabs(conf):
             lines.append(ln)
         return "\n".join(lines)
     main = lambda ln: " when=" not in ln or re.search(r" when=(bview|yview):Bass(\s|$)", ln) is not None
+    live = lambda ln: " when=" not in ln or re.search(r" when=((bview|yview):Bass|bview:Jam)(\s|$)", ln) is not None
+    if DIAG_SET == "pages":
+        paged = ["[tab BPAGED]"]
+        for ln in bass:
+            if ln.startswith("qlinks "):
+                keys = ln.split(" = ", 1)[1]
+                paged += ['qlinks "LIVE" = %s' % keys, 'qlinks "PREP" = %s' % keys]
+                continue
+            if " when=" in ln:   # a view's line: on the LIVE sub-page or the PREP one, its when= kept last
+                at = ln.index(" when=")
+                ln = ln[:at] + ' banks="%s"' % ("LIVE" if live(ln) else "PREP") + ln[at:]
+            paged.append(ln)
+        return "\n\n".join([conf.rstrip("\n"), tab("BLIVE", live, None), "\n".join(paged)]) + "\n"
+    if DIAG_SET != "copies":
+        raise SystemExit("make_skin.py: vst/diag_tabs: %r is no diagnostic set (copies, pages)" % DIAG_SET)
     return "\n\n".join([conf.rstrip("\n"),
                         tab("BNODOT", lambda ln: not ln.startswith("meter "), None),
                         tab("BMAIN", main, None),
