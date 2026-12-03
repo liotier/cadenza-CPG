@@ -173,3 +173,17 @@ the branch's latest (CI's release notes name it).
 
 The other two commits have no visible effect on the device: one sets the engine table under `pthread_once` (two instances
 created at the same moment), the other only lets the wrapper link on Apple platforms.
+
+## 7. Run 3: the normal build on open-mpc's `main`
+
+Spec 00, addendum C: the toolchain pin moved to open-mpc's own `main` (`4232b77`), whose wrapper differs from run 2's by
+the review's patches of #1223 (the engine table under a lock, the prefix as a string literal) and by open-mpc's commits
+since. This run checks the first normal build on it, the diagnostic tabs gone: the draft built from the commit that
+removes them. Install it as before (the armv7 zip's `portable` folder); GLOBAL's mark shows that commit, without `DIAG`,
+and the tab bar is back to five tabs.
+
+Rows 1 to 5 of §6, as in run 2: a new instance's MIDI channels and GATE, the PRESET drawer while playing, LOCK/UNLOCK and
+DONE/CANCEL at every touch, INIT and House 124 playing, a project saved and reopened, and a state travelling both ways
+with the official 0.28.1. If it passes, `versions.json` moves to `0.28.1-cpg.2` (decision 33).
+
+**Results:** to come.
