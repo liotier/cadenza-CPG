@@ -36,10 +36,15 @@ What MPC does when a plugin page is shown is not documented; three costs are kno
 ## 2. The probe
 
 `tools/dev/mpc_tabprobe.sh`, run on the device as root. It reads `/proc` and the filmstrip cache's folder, and writes
-only its own log, `/tmp/mpc-tabprobe.csv`. For each step you type a label and Enter, do the step on the MPC, wait until the
-page has drawn, and press Enter again; between the two Enters it records the CPU time of MPC's main thread and of the
-whole process, the three busiest threads by name, and the files and kilobytes MPC added to the filmstrip cache. The wall
-time between your two Enters is yours: read the CPU times.
+only its own log, `/tmp/mpc-tabprobe.csv`. It carries its plan of steps (since 2026-12-03; before, each label was typed):
+at each it shows the step's label and what to do. Press Enter, do the step on the MPC, wait until the page has drawn, and
+press Enter again; an idle step times itself (touch nothing). Between start and end it records the CPU time of MPC's main
+thread and of the whole process, the three busiest threads by name, and the files and kilobytes MPC added to the filmstrip
+cache. The wall time between your two Enters is yours: read the CPU times. At the start prompt, `s` and Enter skips a
+step, `r` and Enter measures the previous one again (as `<label>-again`, for a step that went wrong), `q` and Enter ends.
+
+The plan is the probe's argument: `diag`, the default, is run 2's (§5); `tabs` is run 1's (§3); a file of lines
+`label|what to do|seconds` (seconds only for an idle step) makes any other.
 
 ```bash
 scp tools/dev/mpc_tabprobe.sh root@<mpc-ip>:/tmp/
@@ -51,8 +56,8 @@ ssh -t root@<mpc-ip> sh /tmp/mpc_tabprobe.sh
 
 ## 3. Steps
 
-Cadenza loaded, its window open on PLAY, the transport **stopped** (playing adds the screen's own updates). Labels
-without commas; any wording will do, the table's is a suggestion.
+Cadenza loaded, its window open on PLAY, the transport **stopped** (playing adds the screen's own updates). The plan
+`tabs` (`sh /tmp/mpc_tabprobe.sh tabs`) walks these steps:
 
 | Label | Between the two Enters |
 |---|---|
@@ -68,7 +73,7 @@ without commas; any wording will do, the table's is a suggestion.
 | `close`, `open` | close Cadenza's window; open it again |
 | `idle-2` | touch nothing for about ten seconds |
 
-Ctrl-D ends. Send the terminal's output, or the file:
+The probe ends after the last step (or `q`). Send the terminal's output, or the file:
 
 ```bash
 scp root@<mpc-ip>:/tmp/mpc-tabprobe.csv .
@@ -145,19 +150,20 @@ show, and a tap on one acts on BASS. The skin gauge reads more than usual (each 
 why this build's budget is raised for it alone.
 
 Before starting: transport **stopped**; on BASS, its BASS view (as `bass-bass` in run 1), so that BMAIN shows what BASS
-shows; then PLAY. **Press the second Enter as soon as the page has drawn** (2 to 3 s): the shorter the step, the less the
-idle background blurs it. Each switch starts from PLAY, so that the page left is always the same light one.
+shows; then PLAY. Run the probe with no argument (`sh /tmp/mpc_tabprobe.sh`): its default plan, `diag`, walks the 34
+steps below, showing each. **Press the second Enter as soon as the page has drawn** (2 to 3 s): the shorter the step, the
+less the idle background blurs it. Each switch starts from PLAY, so that the page left is always the same light one.
 
-| Labels, three times over | Between the two Enters |
+| The plan's steps, three times over | Between the two Enters |
 |---|---|
-| `idle` | (once, first) touch nothing for about ten seconds |
+| `idle` | (once, first) touch nothing: the probe times ten seconds itself |
 | `to-bass-1`, `to-play` | tap BASS; then tap PLAY |
 | `to-bnodot-1`, `to-play` | tap BNODOT; then PLAY |
 | `to-bmain-1`, `to-play` | tap BMAIN; then PLAY |
 | `to-bnoq-1`, `to-play` | tap BNOQ; then PLAY |
 | the same with `-2`, then `-3` | |
-| `close-on-bass`, `open-on-bass` | (twice) on BASS, close Cadenza's window; open it again through Program Edit, as you did when it felt quicker. Which tab does it open on ? |
-| `idle-2` | (once, last) touch nothing for about ten seconds |
+| `to-bass-c1`, `close-on-bass-1`, `open-on-bass-1`, `to-play` | (twice) tap BASS; close Cadenza's window; open it again through Program Edit, as you did when it felt quicker (which tab does it open on ?); tap PLAY |
+| `idle-2` | (once, last) touch nothing: ten seconds, timed by the probe |
 
 How it will be read: BNODOT's saving over BASS is the meters' share, BMAIN's the hidden views', BNOQ's the Q-Links'; the
 three need not add up. `open-on-bass` against `to-bass` says whether opening the window costs less than switching tabs.
