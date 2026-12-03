@@ -61,7 +61,7 @@ Cadenza loaded, its window open on PLAY, the transport **stopped** (playing adds
 
 | Label | Between the two Enters |
 |---|---|
-| `idle` | touch nothing for about ten seconds: the baseline |
+| `idle` | touch nothing: the baseline, ten seconds timed by the probe |
 | `to-chords` | tap CHORDS |
 | `to-bass` | tap BASS |
 | `to-melody` | tap MELODY |
@@ -71,7 +71,7 @@ Cadenza loaded, its window open on PLAY, the transport **stopped** (playing adds
 | `bass-phrase`, `bass-jam`, `bass-bass` | BASS's three views in turn: a view switch inside a tab |
 | `to-play-2` | tap PLAY |
 | `close`, `open` | close Cadenza's window; open it again |
-| `idle-2` | touch nothing for about ten seconds |
+| `idle-2` | touch nothing: ten seconds, timed by the probe |
 
 The probe ends after the last step (or `q`). Send the terminal's output, or the file:
 
