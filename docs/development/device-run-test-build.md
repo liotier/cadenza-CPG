@@ -186,4 +186,19 @@ Rows 1 to 5 of §6, as in run 2: a new instance's MIDI channels and GATE, the PR
 DONE/CANCEL at every touch, INIT and House 124 playing, a project saved and reopened, and a state travelling both ways
 with the official 0.28.1. If it passes, `versions.json` moves to `0.28.1-cpg.2` (decision 33).
 
+**The checklist runner** (since 2026-12-16) walks these checks: `tools/dev/mpc_devcheck.sh`, run on the device as root.
+At each check it shows what to do and what to expect; answer `y` (passed), `n` (failed) or `s` (skipped), a note after
+it if you like, and `q` ends early. It records which Cadenza is installed (the plugin folder, its `plugin.json` version,
+the `.so`'s md5) and, while House 124 plays, counts the notes Cadenza sends on each MIDI channel for ten seconds if the
+device has `aseqdump` (alsa-utils). It reads the device and writes nothing but its log, `/tmp/mpc-devcheck.md`: a table
+ready to paste here.
+
+```bash
+scp tools/dev/mpc_devcheck.sh root@<mpc-ip>:/tmp/
+```
+
+```bash
+ssh -t root@<mpc-ip> sh /tmp/mpc_devcheck.sh
+```
+
 **Results:** to come.
