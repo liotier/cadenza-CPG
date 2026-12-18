@@ -1,6 +1,6 @@
 # MPC tab-switch probe
 
-Status: procedure, 2026-11-26; run 1 on 2026-11-26 (§4); run 2, the diagnostic build, on 2026-12-03 (§5.1). The owner sees each tab draw after a switch, slowly enough to notice:
+Status: procedure, 2026-11-26; run 1 on 2026-11-26 (§4); run 2, the diagnostic build, on 2026-12-03 (§5.1); run 3, nested pages, on 2026-12-18 (§6.1). The owner sees each tab draw after a switch, slowly enough to notice:
 "not annoyingly so, but [...] lower latency could be useful". This probe measures, on the MPC One, what a switch costs
 MPC and where, so that any change to the skin aims at the actual cost (strategy, principle 10: interaction first).
 
@@ -235,4 +235,46 @@ How it will be read:
 - **BPAGED's LIVE page costs about what BASS does**: MPC builds all of a tab's sub-pages; the preparation work must go to
   tabs of its own.
 - **The arrow to PREP** gives the cost of reaching preparation work: a sub-page switch.
+
+### 6.1 Run 3 results
+
+**2026-12-18**, by the owner: MPC One, MPC OS 3.10.1, the diagnostic build `7cf2135`, transport stopped. The log:
+[measurements/mpc-tabprobe-2026-12-18.csv](measurements/mpc-tabprobe-2026-12-18.csv). Counted: the whole run (16:16), its
+first visit to LIVE set aside (the owner toggled back and forth with PREP); the two partial runs before it are kept in the
+log but not counted. MPC's main thread used 26.2 ms a second at rest (that run's two idle lines). No filmstrip written.
+
+| Switch | Main thread, net: median (samples) |
+|---|---|
+| PLAY to BASS | 415 ms (3) |
+| PLAY to BLIVE: BASS's live views only | 172 ms (3) |
+| PLAY to the tab LIVE: BPAGED's first page | 174 ms (2) |
+| LIVE to PREP: the page toggle | 330 ms (3) |
+| PREP back to LIVE | 237 ms (3) |
+| back to PLAY | 78 ms (9) |
+
+The owner's photographs (three, not committed): BLIVE showing the BASS view complete; the PLAY screen; BPAGED's PREP page.
+
+**What it shows.**
+
+1. **MPC builds only the page shown.** BPAGED's LIVE page switches as fast as BLIVE, which has no preparation views at all:
+   174 against 172 ms, where BASS takes 415. Work kept on a tab's other page costs its first page nothing.
+2. **MPC's tab strip pages itself.** It shows five tabs at a time: with seven, PLAY's screen reads PLAY, CHORDS, BASS,
+   MELODY, GLOBAL and an arrow `>`; BLIVE's reads `<`, BASS, MELODY, GLOBAL, BLIVE, LIVE. Tabs past the fifth sit behind a
+   small lateral arrow: the owner's proposal for preparation work, given natively.
+3. **A paged tab shows dots for its pages and toggles between them**, and is named after its first page (§6).
+4. **Per-page content works for controls, not for a view's baked image.** On PREP, every control of the BASS view is
+   gone (the STYLE, PEDAL and OCTAVE cells, the knobs, the bar cells), so `banks=` works on the device; but the view's
+   baked frame and labels are still there, as empty boxes. The toolchain keys a `when=` view's baked image by its view
+   only (`tools/shadow_skin.py`: a widget with both `when=` and `banks=` goes into the view's image, which is not tagged
+   with the page), so it shows on every page of the tab. The preparation views did not show because BASS's view
+   selector stood on its BASS view (and their selectors sit in it): a flaw of this diagnostic layout, not of nested
+   pages.
+
+**For O21** (strategy, §8): two native ways to keep preparation work off the live tabs, both measured:
+
+- **Preparation tabs after the fifth**, behind MPC's own strip arrow. Each costs only its own views when shown; the live
+  tabs carry only live views (about 0.17 s a switch instead of 0.3 to 0.4); no toolchain change.
+- **Each lane's preparation on a second page of its tab** (BASS and BASS EDIT, say), toggled in place: locality, but a
+  toggle costs about 0.3 s, the pages are named by their titles, and a view's baked image would show on both pages until
+  the toolchain tags it with its page (a small open-mpc change).
 

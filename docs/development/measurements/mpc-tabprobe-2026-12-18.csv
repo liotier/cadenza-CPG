@@ -1,0 +1,45 @@
+# MPC One, MPC OS 3.10.1, the owner's project, the nested-pages diagnostic build 7cf2135 (0.28.1-cpg.1-diag: BLIVE, and BPAGED shown as
+# the tab LIVE with its second page PREP), transport stopped (docs/development/device-tab-probe.md, section 6). Two partial runs, then a
+# whole one; in the whole one the owner's first visit to LIVE went back and forth with PREP (to-bpaged-1, set aside).
+# 2026-12-18T13:20:19Z pid 308 (MPC 3 Main), CLK_TCK 100, kernel 6.18.44-az01-2026-08-10-rt6, plan pages
+label,wall_ms,main_cpu_ms,mpc_cpu_ms,top_threads_ms,filmstrip_files_added,filmstrip_kb_added
+idle,10510,230,5810,Audio_Processin:1610 AudioWorker2:1410 AudioWorker0:840,0,0
+to-bass-1,2220,50,1080,Audio_Processin:340 AudioWorker2:220 AudioWorker0:170,0,0
+to-play,3800,90,1840,Audio_Processin:580 AudioWorker2:360 AudioWorker0:300,0,0
+to-blive-1,1150,30,600,Audio_Processin:200 AudioWorker2:140 AudioWorker0:90,0,0
+# 2026-12-18T13:22:12Z pid 308 (MPC 3 Main), CLK_TCK 100, kernel 6.18.44-az01-2026-08-10-rt6, plan pages
+label,wall_ms,main_cpu_ms,mpc_cpu_ms,top_threads_ms,filmstrip_files_added,filmstrip_kb_added
+idle,10500,250,4910,Audio_Processin:1510 AudioWorker2:1010 AudioWorker0:820,0,0
+to-bass-1,2810,410,1720,Audio_Processin:440 MPC_3_Main:410 AudioWorker2:300,0,0
+to-play,2200,190,1230,Audio_Processin:350 AudioWorker2:240 MPC_3_Main:190,0,0
+to-blive-1,3700,230,1910,Audio_Processin:560 AudioWorker2:380 AudioWorker0:300,0,0
+to-play,2800,140,1450,Audio_Processin:430 AudioWorker2:280 AudioWorker0:230,0,0
+to-bpaged-1,43090,2400,21490,Audio_Processin:6240 AudioWorker2:4120 AudioWorker0:3340,0,0
+# 2026-12-18T16:16:16Z pid 308 (MPC 3 Main), CLK_TCK 100, kernel 6.18.44-az01-2026-08-10-rt6, plan pages
+label,wall_ms,main_cpu_ms,mpc_cpu_ms,top_threads_ms,filmstrip_files_added,filmstrip_kb_added
+idle,10500,250,4920,Audio_Processin:1520 AudioWorker2:1010 AudioWorker0:820,0,0
+to-bass-1,3370,530,2120,Audio_Processin:540 MPC_3_Main:530 AudioWorker2:350,0,0
+to-play,2220,200,1250,Audio_Processin:360 AudioWorker2:240 MPC_3_Main:200,0,0
+to-blive-1,2610,240,1460,Audio_Processin:420 AudioWorker2:280 MPC_3_Main:240,0,0
+to-play,2350,130,1250,Audio_Processin:360 AudioWorker2:250 AudioWorker0:190,0,0
+to-bpaged-1,5520,870,3400,Audio_Processin:870 MPC_3_Main:860 AudioWorker2:560,0,0
+to-prep-1,5730,480,3100,Audio_Processin:880 AudioWorker2:570 MPC_3_Main:480,0,0
+to-live-1,1620,260,1050,Audio_Processin:280 MPC_3_Main:270 AudioWorker2:170,0,0
+to-play,2500,140,1320,Audio_Processin:400 AudioWorker2:260 AudioWorker0:190,0,0
+to-bass-2,1590,440,1220,MPC_3_Main:440 Audio_Processin:280 AudioWorker2:180,0,0
+to-play,1410,180,870,Audio_Processin:230 MPC_3_Main:180 AudioWorker2:160,0,0
+to-blive-2,2040,210,1200,Audio_Processin:330 AudioWorker2:230 MPC_3_Main:210,0,0
+to-play,2620,180,1430,Audio_Processin:410 AudioWorker2:280 AudioWorker0:220,0,0
+to-bpaged-2,2200,220,1260,Audio_Processin:350 AudioWorker2:230 MPC_3_Main:220,0,0
+to-prep-2,2390,410,1560,MPC_3_Main:410 Audio_Processin:380 AudioWorker2:260,0,0
+to-live-2,1200,290,880,MPC_3_Main:290 Audio_Processin:220 AudioWorker2:140,0,0
+to-play,1860,120,1020,Audio_Processin:300 AudioWorker2:200 AudioWorker0:150,0,0
+to-bass-3,2110,470,1500,MPC_3_Main:470 Audio_Processin:350 AudioWorker2:250,0,0
+to-play,1260,180,810,Audio_Processin:220 MPC_3_Main:180 AudioWorker2:140,0,0
+to-blive-3,1900,230,1150,Audio_Processin:320 MPC_3_Main:230 AudioWorker2:200,0,0
+to-play,1600,110,910,Audio_Processin:270 AudioWorker2:180 AudioWorker0:140,0,0
+to-bpaged-3,1710,230,1060,Audio_Processin:290 MPC_3_Main:230 AudioWorker2:180,0,0
+to-prep-3,1960,380,1340,MPC_3_Main:380 Audio_Processin:320 AudioWorker2:210,0,0
+to-live-3,2400,300,1450,Audio_Processin:380 MPC_3_Main:300 AudioWorker2:260,0,0
+to-play,2000,130,1070,Audio_Processin:320 AudioWorker2:210 AudioWorker0:160,0,0
+idle-2,10510,300,5000,Audio_Processin:1530 AudioWorker2:980 AudioWorker0:820,0,0
