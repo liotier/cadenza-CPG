@@ -13,7 +13,7 @@ roots=${ROOTS:-"/media/*/VST2?Plugins /sdcard/Synths"}
 
 checks_build() {   # device-run-test-build.md sections 6 and 7: a test build's device run, after a wrapper or toolchain change
   echo "mark|Open GLOBAL; look at its title row and the tab bar|the mark reads CPG, the draft's version and the commit its release notes name, without DIAG; five tabs|"
-  echo "new-instance|Add Cadenza to a new track; open GLOBAL|MIDI channels 1, 2 and 3; GATE 100 %|"
+  echo "new-instance|Add Cadenza to a new track; open GLOBAL|its MIDI CHANNELS row (Cadenza's output channel for CHORDS, BASS, MELODY) reads 1, 2 and 3; GATE 100 %|"
   echo "play|Load House 124 and play, PLAY open, for a minute|it plays as before: chords on channel 1, bass on 2, melody on 3|"
   echo "preset-drawer|While it plays, open MPC's PRESET drawer|the drawer opens and stays open; its slide-in restarts at most once a bar, never on every beat|"
   echo "tiles|On CHORDS PHRASE, open a bar's editor; tap LOCK then UNLOCK three times in a row, then DONE; again with CANCEL|every tap acts: LOCK and UNLOCK alternate, DONE and CANCEL close the editor each time|"

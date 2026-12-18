@@ -1,7 +1,7 @@
 # Device run of the test build (O1)
 
 Status: run 1 **passed**, 2026-11-25 (§5; each row's outcome also in §3): row 7 failed at first because the two builds were installed from different
-packages (§5.1), and passed once they came from the same one. Run 2, with the toolchain from open-mpc (§6): **passed**, 2026-11-26. Decision O1 of the
+packages (§5.1), and passed once they came from the same one. Run 2, with the toolchain from open-mpc (§6): **passed**, 2026-11-26. Run 3, the normal build on open-mpc's `main` (§7): **passed**, 2026-12-18. Decision O1 of the
 [implementation strategy](implementation-strategy.md#81-decidable-now): run the draft *Cadenza 0.28.1-cpg.1 (test build)*
 on the MPC One and say whether it passes.
 
@@ -201,4 +201,23 @@ scp tools/dev/mpc_devcheck.sh root@<mpc-ip>:/tmp/
 ssh -t root@<mpc-ip> sh /tmp/mpc_devcheck.sh
 ```
 
-**Results:** to come.
+**Results, 2026-12-18**, by the owner with the checklist runner: MPC One, MPC OS 3.10.1, the draft built from `be737d9`
+(`cadenza.so` md5 `d3347d891a74...`, `plugin.json` 0.28.1-cpg.1), installed from the armv7 zip's `portable` folder.
+**All ten checks passed.**
+
+| # | Check | Result | Note |
+|---|---|---|---|
+| 1 | mark | passed | |
+| 2 | new-instance | passed | the lanes heard on the tracks set to channels 1, 2 and 3 (the check meant GLOBAL's MIDI CHANNELS row, Cadenza's output channel per lane; the checklist now says so) |
+| 3 | play | passed | |
+| 4 | preset-drawer | passed | the slide-in restarts once a bar: "ugly, but acceptable" |
+| 5 | tiles | passed | |
+| 6 | init | passed | |
+| 7 | save-reopen | passed | loading the saved project while playing: "a little hiccup, but went fine" |
+| 8 | travel-out | passed | |
+| 9 | travel-in | passed | no hiccup on load |
+| 10 | other | passed | changing presets (Techno, House...) while playing gives a short stutter; and a question: why keep presets apart from saved states, rather than one list with a submenu for each |
+
+Three observations to follow up, none a failure: the drawer's once-a-bar restart (the bar-line readouts' UpdateDisplay;
+interaction first, principle 10), the stutter when a preset or a project loads while playing (live use), and the presets'
+place beside saved states.
