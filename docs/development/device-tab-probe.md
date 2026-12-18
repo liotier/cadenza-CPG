@@ -218,7 +218,7 @@ device run of [device-run-test-build.md, §7](device-run-test-build.md#7-run-3-t
 |---|---|---|
 | BASS | 577 | the reference |
 | BLIVE | 183 | BASS's live views only: the lines with no `when=`, and those of the BASS view (`bview:Bass`, `yview:Bass`) and of JAM (`bview:Jam`) |
-| BPAGED | 578 | all of BASS on two sub-pages: LIVE (those live views, 145 lines) and PREP (every other view, 394 lines), the 38 lines common to both |
+| BPAGED | 578 | all of BASS on two sub-pages: LIVE (those live views, 145 lines) and PREP (every other view, 394 lines), the 38 lines common to both. **On the MPC it is the last tab, named LIVE**: MPC names a tab after its first Q-Link page (the skin's `tabName` is the page's title), so BPAGED never shows; found 2026-12-18 when the owner looked for it |
 
 Install it as before (the armv7 zip's `portable` folder); GLOBAL's mark ends in `DIAG`. Before starting: transport
 **stopped**; on BASS, its BASS view; then PLAY. Run `sh /tmp/mpc_tabprobe.sh` (its default plan, `pages`): idle, then

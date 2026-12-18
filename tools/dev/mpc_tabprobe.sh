@@ -52,8 +52,8 @@ plan_pages() {   # device-tab-probe.md, section 6: BASS, BLIVE (its live views o
   for k in 1 2 3; do
     echo "to-bass-$k|tap BASS|"; echo "to-play|tap PLAY|"
     echo "to-blive-$k|tap BLIVE|"; echo "to-play|tap PLAY|"
-    echo "to-bpaged-$k|tap BPAGED (it should open on its LIVE page)|"
-    echo "to-prep-$k|on BPAGED, go to its PREP page (MPC's arrow or the page's name)|"
+    echo "to-bpaged-$k|tap LIVE, the last tab (BPAGED: MPC names a tab after its first page; it should open on LIVE)|"
+    echo "to-prep-$k|go to its PREP page (MPC's arrow or the page's name)|"
     echo "to-live-$k|go back to its LIVE page|"
     echo "to-play|tap PLAY|"
   done
