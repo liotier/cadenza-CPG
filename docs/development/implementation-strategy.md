@@ -20,6 +20,7 @@ gets its own specification in `docs/development/specs/` before any code is writt
 9. [Next steps](#9-next-steps)
 10. [Risks](#10-risks)
 11. [Not scheduled](#11-not-scheduled)
+12. [Before and after the first release](#12-before-and-after-the-first-release)
 
 ---
 
@@ -412,6 +413,25 @@ Set aside by decision, or parked: parts to clips (parked, study §7); MIDI input
 genre crosswalk (decision 24); other CPG styles' colourings, to consider after a first version (S04-D3);
 `.progression` import and export (decision 16); a C port of the palette builder (decision 18); Euclidean rhythms and
 polymeter, the Chord Matcher (study, §7).
+
+## 12. Before and after the first release
+
+Found on the device and sorted by the owner, 2026-12-18 ("let's deliver a working version"; device run 3,
+[device-run-test-build.md, §7](device-run-test-build.md#7-run-3-the-normal-build-on-open-mpcs-main)).
+
+**Before the first release:**
+
+| Improvement | What it is | Condition |
+|---|---|---|
+| The PRESET drawer's once-a-bar restart | MPC restarts the drawer's slide-in at each UpdateDisplay; the playhead tiles no longer ask for one (`ON_NO_UPDATE_PREFIX`), but the readouts that change at the bar line (PLAY's position, the playing chord) still do, once a bar: "ugly, but acceptable". Those readouts could report without a full UpdateDisplay, as the playhead does (pictures keyed on a value, or the same prefix) | only "if it has no side-effects elsewhere": every readout must still refresh, on every page, playing or stopped |
+
+**After the first release:**
+
+| Improvement | What it is |
+|---|---|
+| A **stutter** when a preset (Techno, House...) is picked while playing | short; the likeliest cause, unverified: the preset's load takes longer than an audio block while the wrapper runs one engine call at a time, so the audio thread waits. Not a priority: "a live session is meant to be tweaked inside a project, not by loading projects" |
+| A **hiccup** when a saved project is loaded while playing | distinct from the stutter (the owner's words, kept apart on purpose); "a little hiccup, but went fine"; none when the official 0.28.1 loaded |
+| Presets beside saved states | the owner's question: why keep Cadenza's presets (MPC's PRESET drawer: Init and the six genre presets, the list the plugin gives MPC, flat and of fixed length in VST2) apart from the states one saves, rather than one list with a submenu for each. To study: what "saved" covers, what the plugin can list |
 
 ---
 

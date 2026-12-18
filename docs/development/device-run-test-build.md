@@ -218,6 +218,6 @@ ssh -t root@<mpc-ip> sh /tmp/mpc_devcheck.sh
 | 9 | travel-in | passed | no hiccup on load |
 | 10 | other | passed | changing presets (Techno, House...) while playing gives a short stutter; and a question: why keep presets apart from saved states, rather than one list with a submenu for each |
 
-Three observations to follow up, none a failure: the drawer's once-a-bar restart (the bar-line readouts' UpdateDisplay;
-interaction first, principle 10), the stutter when a preset or a project loads while playing (live use), and the presets'
-place beside saved states.
+Three observations to follow up, none a failure, sorted by the owner (strategy, §12): the drawer's once-a-bar restart
+before the first release, if without side-effects elsewhere; after it, the stutter when a preset is picked while playing,
+the hiccup, distinct, when a project loads while playing, and the presets' place beside saved states.
