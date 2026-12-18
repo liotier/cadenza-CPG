@@ -28,9 +28,9 @@ gets its own specification in `docs/development/specs/` before any code is writt
 
 | Step | State | Evidence |
 |---|---|---|
-| 0. Infrastructure | implemented; device run pending | [spec 00](specs/00-infrastructure.md); CI run 1 green; the CI build byte-identical to the official 0.28.1 |
-| 1. Key-aware spelling | implemented; device run pending | [spec 01](specs/01-key-aware-spelling.md); over the old binary budget (CI run 4), then decision 21 |
-| 2. Chromatic chords through the progression path | implemented; device run pending | [spec 02](specs/02-chromatic-progression-path.md); CI run 3 green |
+| 0. Infrastructure | implemented; verified on the device (run 1, O1) | [spec 00](specs/00-infrastructure.md); CI run 1 green; the CI build byte-identical to the official 0.28.1 |
+| 1. Key-aware spelling | implemented; verified on the device in F, A♭, D♭ and E♭ major (run 1, O1) | [spec 01](specs/01-key-aware-spelling.md); over the old binary budget (CI run 4), then decision 21 |
+| 2. Chromatic chords through the progression path | implemented; on the device with run 1 (nothing on screen) | [spec 02](specs/02-chromatic-progression-path.md); CI run 3 green |
 | Decision 21 | room in the binary: dead code dropped, budget 720 KB | test build 4 (commit `d9b619d`): 650 KB |
 | 0a. Local tools | implemented | [spec 00, addendum A](specs/00-infrastructure.md#addendum-a-local-tools) |
 | 3. The missing sonorities | implemented; heard on the device with step 5 | [spec 03](specs/03-missing-sonorities.md), §8: no pad, Classic chord or Scale Mode chord left that Cadenza cannot voice; parity unchanged; 0.28.1 opens every such state with its fallbacks |

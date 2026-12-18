@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | implemented; the device run is shared with step 1's |
+| Status | implemented; on the device with step 1's run (run 1, 2026-11-25: nothing on screen) |
 | Type | capability |
 | Size | S-M |
 | Depends on | 00 |

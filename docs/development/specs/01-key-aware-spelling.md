@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | implemented; the device run pending |
+| Status | implemented; verified on the device in F, A♭, D♭ and E♭ major (run 1, 2026-11-25, O1; C♯ and D♯ minor not reported) |
 | Type | defect |
 | Size | S-M |
 | Depends on | 00 |

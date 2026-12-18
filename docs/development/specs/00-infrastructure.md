@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | implemented; the device run of verification 4 pending |
+| Status | implemented; verification 4 passed on the device (run 1, 2026-11-25, O1) |
 | Type | infrastructure |
 | Size | M |
 | Depends on | nothing |

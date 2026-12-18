@@ -18,10 +18,10 @@ No approval is pending: specifications 03 to 05 were approved on 2026-11-23 ([st
 
 | # | Specification | Status | Depends on |
 |---|---|---|---|
-| 00 | [Infrastructure: CI, compatibility harness, the CPG submodule, test builds](00-infrastructure.md) | implemented; device run pending | |
+| 00 | [Infrastructure: CI, compatibility harness, the CPG submodule, test builds](00-infrastructure.md) | implemented; verified on the device (run 1, 2026-11-25) | |
 | 0a | [Local tools: native runner, ARM size estimate](00-infrastructure.md#addendum-a-local-tools) (spec 00, addendum A) | implemented | 00 |
-| 01 | [Key-aware chord spelling](01-key-aware-spelling.md), with addendum A (chromatic roots) | implemented; device run pending | 00 |
-| 02 | [Chromatic chords through the progression path](02-chromatic-progression-path.md) | implemented; device run pending | 00 |
+| 01 | [Key-aware chord spelling](01-key-aware-spelling.md), with addendum A (chromatic roots) | implemented; verified on the device in F, A♭, D♭ and E♭ major (run 1) | 00 |
+| 02 | [Chromatic chords through the progression path](02-chromatic-progression-path.md) | implemented; on the device with run 1 (nothing on screen) | 00 |
 | 03 | [The missing sonorities](03-missing-sonorities.md) | implemented; heard on the device with step 5 | 02 |
 | 04 | [The palette table, generated from the CPG](04-palette-table.md) | implemented; the CPG fix it found specified upstream (§8.4) | 00, 03 |
 | 05 | [The part's palette](05-part-palette.md) | implemented | 02, 03, 04 |
