@@ -238,6 +238,7 @@ closed).
 | 3 | The missing sonorities: the catalogue's eight and Scale Mode's 7sus4 | avenue H | 2 | no | M | implemented |
 | 4 | The palette table, generated from the CPG | avenues B, K | 0, 3 | no | M | implemented |
 | 5 | The part's palette in the engine | §4.3, avenue D | 2, 4 | no | M | implemented |
+| 5a | Live and preparation tabs | O21 | 0 | yes | M | specified, for approval (O22) |
 | 6 | The palette browser | avenue C | 5 | yes | M-L | after M2 |
 | 7 | The palette in the bar editor | avenue D | 5 | yes | M | after M2 |
 | 8 | Live palette pads | avenue L | 5 | yes | M-L | after M2 |
@@ -272,6 +273,13 @@ undo, the save and the compatibility harness pass, and the parity hash is unchan
 ### 6.3 Phases B to D: screens, performance, generation
 
 Specified after M2, each from the budgets of §5 at that moment.
+
+**Step 5a. Live and preparation tabs** ([spec 05a](specs/05a-live-and-preparation-tabs.md)). O21's answer: the views
+used while playing stay on the first five tabs, one tap apart (PLAY, each lane's JAM and its CHORDS or BASS page,
+GLOBAL), and each lane's preparation (PHRASE, its editors, the browsers) goes to a tab of its own after the fifth,
+behind MPC's strip arrow. Front end and skin only: no change to the core or the saved state. It comes first in phase B
+because steps 6 to 8 put their screens on these tabs. *Done when* every view sits on one tab, each tab's knobs turn what
+it shows, a live tab switches within S05a-D5's target on the device, and the device run passes.
 
 **Step 6. The palette browser.** The PROGRESSIONS browser reused: a genre selector in place of its static row labels, the
 palettes filtered by the project scale's family (decision 6), sixteen tiles a page, DONE and CANCEL as today (study,
@@ -328,7 +336,7 @@ for the record below it, and the ones concerning the integration as a whole go t
 
 | # | Decision | Options | Rests on | Informs | Needed before |
 |---|---|---|---|---|---|
-| O21 | Tab-switch latency: where preparation work goes. Measured ([device-tab-probe.md, §5.1 and §6.1](device-tab-probe.md#61-run-3-results)): a dense tab costs about 0.4 s a switch, a tab of live views only about 0.17 s; MPC builds only the page shown, and its tab strip shows five tabs at a time, the others behind a lateral arrow. The owner's principle (2026-12-03): live functions one tap away in the main tabs, preparation work a short step away | preparation tabs after the fifth, behind MPC's strip arrow (recommended: native, no toolchain change, each lane's live tab light); each lane's preparation on a second page of its own tab (locality; a toggle costs about 0.3 s, and a view's baked image shows on both pages until open-mpc's skin builder tags it with its page); a mix | runs 2 and 3 of the tab probe | the specification of the live and preparation pages, then specs 06 and 07 | that specification |
+| O22 | Approve [specification 05a](specs/05a-live-and-preparation-tabs.md), live and preparation tabs: its §2.1, S05a-D1 to S05a-D6 (what is live, the links into preparation, where the browsers go, GLOBAL's place, a live tab's switch target, the preparation tabs' names) | proposed answers in the specification | O21 | the tab layout | implementing step 5a, then specs 06 and 07 |
 
 ### 8.2 Depend on a further step or event
 
@@ -342,6 +350,7 @@ for the record below it, and the ones concerning the integration as a whole go t
 
 | # | Decision | Taken | Recorded in |
 |---|---|---|---|
+| O21 | Where preparation work goes: "Separate prep tabs", after the fifth, behind MPC's strip arrow, rather than second pages of the lane tabs. Measured beforehand on the MPC One ([device-tab-probe.md, §6.1](device-tab-probe.md#61-run-3-results)): a tab of live views only switches in 172 ms where a dense one takes 415; MPC builds only the page shown and pages its tab strip after five tabs. Specified as step 5a (O22) | 2026-12-18 | study, decision 34; [spec 05a](specs/05a-live-and-preparation-tabs.md) |
 | O2 | No release branch for now: "Parties interested in development will know to look for a branch... No need to change Main yet. Let's continue with that single branch: later when the project stabilize, actual feature branches will be useful - but for now we are quite opportunistic. Do bump version in metadata and record version bumps in commits." The version moves after each passed device run, in a commit that says so | 2026-11-26 | study, decision 33; §4.2, §4.5 |
 | O10 | The skin budget, after the memory probe: "we have been overly prudent with bitmaps. [...] whatever icons and graphical elements we add are none of that. So, let's prioritize optimizing for user interaction." The gauge goes to 160 MB as a tripwire against accidents ("wantonly plastering high definition images everywhere is a bad idea"); principle 10 | 2026-11-26 | study, decision 32; [device-memory-probe.md, §4](device-memory-probe.md#4-results); `vst/budget.json` |
 | O20 | The six wrapper options offered to open-mpc: "Sure, @ Schrey" (the author mentioned), the text rearranged for open-mpc's maintainers at the owner's request, then submitted by the owner as [open-mpc/mpc-vst-plugins#1223](https://github.com/open-mpc/mpc-vst-plugins/pull/1223). After one review (a test port, the prefix as a string literal, the engine table's retry kept), merged on 2026-11-29, re-applied on current `main` as #1254 (`4232b77`); the pin now names open-mpc's `main` | 2026-11-26 | [open-mpc/mpc-vst-plugins#1223](https://github.com/open-mpc/mpc-vst-plugins/pull/1223); [upstream-relations.md](upstream-relations.md), B3 |
@@ -373,8 +382,8 @@ In order:
    reopens, and opens again after the official 0.28.1 is restored; CHORDS, PHRASE, PLAY and GLOBAL read correctly in F,
    E♭, A♭ and D♭ major and C♯ and D♯ minor (PLAY's title: `Eb MAJOR`, `D# MINOR`). Steps 2 to 5 show nothing. The
    procedure, with the expected chord names: [device-run-test-build.md](device-run-test-build.md).
-2. **It passed:** no release branch (O2, decision 33); `versions.json` moves to `0.28.1-cpg.2` once the diagnostic build is
-   gone and `cpg.1`'s draft holds a normal build again; M1's offer (O3) waits for the author.
+2. **It passed:** no release branch (O2, decision 33); `versions.json` moved to `0.28.1-cpg.2` after run 3 passed
+   (2026-12-18); M1's offer (O3) waits for the author.
 3. **Step 0a**: done (spec 00, addendum A); its tools serve every later step.
 4. Steps 3 to 5 are implemented (specs 03 to 05, §8): milestone M2. The CPG's spec 18 (O15) is implemented and the
    submodule follows it.
@@ -382,8 +391,9 @@ In order:
 6. **M2 is reached:** the MPC memory probe over root SSH (run 2026-11-26: the device does not bind the skin), the skin
    budget (O10, taken: a tripwire at 160 MB, interaction first), the design note to the author (specs 01 to
    05's "other front ends" sections hold its material), then specifications 06 and 07.
-7. **Tab-switch latency** (principle 10): measured (runs 1 and 2 of [device-tab-probe.md](device-tab-probe.md)): MPC
-   builds every view of a tab at a switch, shown or not; the remedy is O21's.
+7. **Tab-switch latency** (principle 10): measured (runs 1 to 3 of [device-tab-probe.md](device-tab-probe.md)): MPC
+   builds every view of a tab at a switch, shown or not, and only the page shown. O21 taken (separate preparation tabs);
+   [spec 05a](specs/05a-live-and-preparation-tabs.md) for approval (O22), then step 5a, before specifications 06 and 07.
 8. **Working with upstream** (decisions 29 to 31, [upstream-relations.md, §5](upstream-relations.md#5-order)): the
    README's notice (done on this branch); the toolchain from open-mpc (O18: the fork made, the branch pushed, the pin
    moved; CI green; run 2 on the device passed, [§6](device-run-test-build.md#6-run-2-the-toolchain-from-open-mpc)); then
@@ -472,4 +482,5 @@ Found on the device and sorted by the owner, 2026-12-18 ("let's deliver a workin
   first run: O10 decidable now, with the device's figures, then taken (decision 32: a tripwire at 160 MB, principle 10,
   interaction first). Then O2 taken: no release branch for now, `main` left as it is, the version bumped after each passed
   device run (decision 33); lesson 17 (BusyBox); the tab-switch probe and its diagnostic build. Then the open-mpc pull
-  request merged (O20): the pin on open-mpc's `main`.
+  request merged (O20): the pin on open-mpc's `main`. Then the tab probe's runs 2 and 3 (O21 decidable), §12 (before and
+  after the first release), and O21 taken: separate preparation tabs, step 5a and its specification (§6.1, §6.3), O22.

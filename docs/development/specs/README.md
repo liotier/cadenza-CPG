@@ -14,7 +14,8 @@ taken or from the code, to be read and questioned, needing no answer of their ow
 its §2.1. Specifications 00 to 02, implemented before these rules, keep their tables as they were; addendum A of spec 00
 marks each decision's kind.
 
-No approval is pending: specifications 03 to 05 were approved on 2026-11-23 ([strategy, §8.3](../implementation-strategy.md#83-taken-since-the-list-was-made)).
+One approval is pending: specification 05a, live and preparation tabs ([strategy, §8.1](../implementation-strategy.md#81-decidable-now), O22).
+Specifications 03 to 05 were approved on 2026-11-23 ([strategy, §8.3](../implementation-strategy.md#83-taken-since-the-list-was-made)).
 
 | # | Specification | Status | Depends on |
 |---|---|---|---|
@@ -25,6 +26,7 @@ No approval is pending: specifications 03 to 05 were approved on 2026-11-23 ([st
 | 03 | [The missing sonorities](03-missing-sonorities.md) | implemented; heard on the device with step 5 | 02 |
 | 04 | [The palette table, generated from the CPG](04-palette-table.md) | implemented; the CPG fix it found specified upstream (§8.4) | 00, 03 |
 | 05 | [The part's palette](05-part-palette.md) | implemented | 02, 03, 04 |
+| 05a | [Live and preparation tabs](05a-live-and-preparation-tabs.md) | draft, for approval (strategy, O22) | 00 |
 
 ## How far the drafting goes, and why
 
@@ -35,7 +37,7 @@ what an older build trusts in a saved state. They are now for approval; their op
 implementation or the device can answer. The lessons themselves are in the
 [implementation strategy](../implementation-strategy.md#3-what-steps-0-to-2-taught).
 
-Steps 6 to 13 are not specified yet. They bring screens, designed for interaction first (strategy, principle 10;
+Step 5a, the tab layout, is specified ([05a](05a-live-and-preparation-tabs.md)); steps 6 to 13 are not yet. They bring screens, designed for interaction first (strategy, principle 10;
 study, decision 32): the skin gauge is a tripwire at 160 MB since the MPC One memory probe, and what binds screens is MPC's
 UI thread, the screen updates and the parameters' cost. A design note goes to Cadenza's author alongside (study, §9).
 
@@ -53,5 +55,6 @@ draft (for approval, or design proposals) → approved → implemented → verif
       └── 03 sonorities
            └── 04 palette table (also needs 00's submodule)
                 └── 05 part's palette (also needs 02 and 03)
-                     └── steps 6 to 10, not yet specified
+                     └── steps 6 to 10, not yet specified (their screens on 05a's tabs)
+ 05a live and preparation tabs (needs 00 only; before 06 to 08)
 ```

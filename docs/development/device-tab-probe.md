@@ -270,7 +270,8 @@ The owner's photographs (three, not committed): BLIVE showing the BASS view comp
    selector stood on its BASS view (and their selectors sit in it): a flaw of this diagnostic layout, not of nested
    pages.
 
-**For O21** (strategy, §8): two native ways to keep preparation work off the live tabs, both measured:
+**For O21** (strategy, §8; taken 2026-12-18, the first: "Separate prep tabs", specified as
+[spec 05a](specs/05a-live-and-preparation-tabs.md)): two native ways to keep preparation work off the live tabs, both measured:
 
 - **Preparation tabs after the fifth**, behind MPC's own strip arrow. Each costs only its own views when shown; the live
   tabs carry only live views (about 0.17 s a switch instead of 0.3 to 0.4); no toolchain change.

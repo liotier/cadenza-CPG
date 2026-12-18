@@ -1,6 +1,6 @@
 # Cadenza and the Chord Progression Generator: an integration study
 
-Status: study, revision 17 (the [revision history](#revision-history) closes the document). No code has been written; the
+Status: study, revision 18 (the [revision history](#revision-history) closes the document). No code has been written; the
 measurements come from throwaway scripts described in [Appendix A](#appendix-a-measurement-method).
 
 | Project | Version studied | Licence |
@@ -976,6 +976,7 @@ revision 3, 16 to revision 4, 17 to 19 to revision 5; 2026-11-23: 20, after the 
 | 31 | MPC OS 3.9.1 and earlier: "Our branch does not need to cater for MPC OS 3.9.1 and earlier. Let's not remove support for that yet (we remain upstream-friendly), but let's not go out of our way to support it either." The fork's device runs are on MPC OS 3.10.1; the 3.9.1 installer route stays built, as upstream builds it, and untested by the fork. | strategy, §4.4 and §8.3 |
 | 32 | Interaction first: "we have been overly prudent with bitmaps. Yes, wantonly plastering high definition images everywhere is a bad idea, but whatever icons and graphical elements we add are none of that. So, let's prioritize optimizing for user interaction." The MPC One memory probe found Cadenza and its whole window holding at most 34 MB of MPC's memory, a shown page about 2.4 MB, 713 MB still available; the skin gauge (a sum of every image) becomes a tripwire at 160 MB, and screens are designed for interaction. | §5, item 3; strategy, principle 10 and O10; [device-memory-probe.md](device-memory-probe.md) |
 | 33 | One development branch, opportunistically, while the project settles; `main` left as it is ("Parties interested in development will know to look for a branch"); feature branches when the project stabilises. No release branch for now: the version in `versions.json` moves after each device run that passes, in a commit that records the bump, so that each passed build's draft is kept. | strategy, §4.2, §4.5 and O2 |
+| 34 | Preparation work on tabs of its own: "Separate prep tabs" (O21), after the fifth, behind MPC's strip arrow, rather than on second pages of the lane tabs. It follows the owner's principle of 2026-12-03, what is used live one tap apart in the main tabs, preparation a short step away, "but be careful what to move away: we don't want the user juggling with tabs to access a much-needed function while playing live". The MPC One's measurements: a tab of live views only switches in 172 ms, a dense one in 415; MPC builds only the page shown and pages its tab strip after five tabs. | strategy, O21 and step 5a; [spec 05a](specs/05a-live-and-preparation-tabs.md); [device-tab-probe.md](device-tab-probe.md), §6.1 |
 
 **To revisit.** Decision 12, the fifth of 11ths and 13ths: when a listener misses the fifth, when a voicing style wants it,
 when `THEORY_CHORD_MAX` is raised for another reason, or when the CPG's 11ths and 13ths change. The trade-off and the ways
@@ -1078,3 +1079,4 @@ All scripts were written in the session scratchpad and are not committed.
   [upstream-relations.md](upstream-relations.md); MPC OS 3.9.1 kept but not catered for.
 - Revision 16 records decision 32: interaction first, the skin budget a tripwire, after the MPC One memory probe.
 - Revision 17 records decision 33: one branch, no release branch for now, the version bumped after each passed device run.
+- Revision 18 records decision 34: preparation work on tabs of its own, after the MPC One's tab-switch measurements.
