@@ -1,9 +1,71 @@
 > **This repository is a personal feature branch of Cadenza**, developed in the open with a view to offering its work to
 > Cadenza's author: it brings the palettes of the
-> [MPC Chord Progression Generator](https://github.com/liotier/AkaiMPC/tree/main/AkaiMPCChordProgressionGenerator) to
+> [MPC Chord Progression Generator](https://github.com/liotier/AkaiMPC/tree/main/AkaiMPCChordProgressionGenerator) (the CPG) to
 > Cadenza. It is not an official release and offers no builds. Cadenza is Shrey Sharma's, at
 > [Shrekage2024/cadenza-force](https://github.com/Shrekage2024/cadenza-force). The work is planned and recorded in
-> [docs/development](docs/development/README.md); below, Cadenza's own README.
+> [docs/development](docs/development/README.md); below, what the branch adds to Cadenza 0.28.1, then Cadenza's own README.
+
+# What this branch adds
+
+Everything Cadenza 0.28.1 does, plus what follows. Each item links to its specification; the state is as of 2026-12-18.
+
+## On screen now
+
+Verified on an MPC One under MPC OS 3.10.1 ([device runs](docs/development/device-run-test-build.md)):
+
+- **Chords named in their key.** 0.28.1 names every pitch with a sharp: F major's IV reads `A#`, E♭ major's chords
+  `D# Fm Gm G# A# Cm Ddim`. Here they read `Bb` and `Eb Fm Gm Ab Bb Cm Ddim`, wherever a chord or a note is named (the
+  chord labels, the PROGRESSIONS tiles, the bar editor's pickers, PLAY's steps, the PEDAL texts), and PLAY's title says
+  `Eb MAJOR`. Chord tones take their letters by degree: Csus4 is C F G. The rules are the CPG's, adapted to Cadenza's
+  seven scales ([spec 01](docs/development/specs/01-key-aware-spelling.md)).
+- **Chromatic chords numbered by the harmonic chromatic scale**, the name agreeing with the numeral, and a leading-tone
+  chord on the raised degree below its target: D minor's F♯7 reads `#III`, where 0.28.1 reads `bIV`
+  ([spec 01, addendum A](docs/development/specs/01-key-aware-spelling.md#addendum-a-chromatic-roots)).
+- **Projects travel both ways:** a project saved with this branch opens in the official 0.28.1, and the reverse.
+
+## In the engine, ready for screens
+
+Tested offline; no control reaches them yet:
+
+- **Any chord on any root** through the progression path, beyond the scale's chords and the three borrowed ones
+  ([spec 02](docs/development/specs/02-chromatic-progression-path.md)).
+- **Eight new sonorities:** five chromatic chord qualities and three colours (quartal, seventh without fifth, 7sus4), so
+  that every chord of the CPG's catalogue and of its Scale Mode can be voiced. Each is saved with a fallback that the
+  official 0.28.1 plays ([spec 03](docs/development/specs/03-missing-sonorities.md)).
+- **184 chord palettes from the CPG,** sixteen chords each, with genre, nickname and a starting order, plus a palette for
+  each of Cadenza's scales. They are generated from the CPG at build time; every chord is checked against the CPG's
+  pitch classes and spelled as the CPG spells it, in all twelve keys ([spec 04](docs/development/specs/04-palette-table.md)).
+- **A palette per song part,** saved with the project and loaded in one UNDO step
+  ([spec 05](docs/development/specs/05-part-palette.md)).
+
+## Under the hood
+
+- **The same notes as 0.28.1** where the new features are unused: the author's parity scenario (610 notes) is unchanged,
+  and a compatibility harness checks, at every commit, that the official 0.28.1 opens what this branch saves.
+- **Room in the binary:** about 40 KB of dead code dropped from the ARM build; the plugin is 662 KB with all of the
+  above, against a budget of 720 KB.
+- **Built with open-mpc's current toolchain** ([open-mpc/mpc-vst-plugins](https://github.com/open-mpc/mpc-vst-plugins)
+  `main`). The wrapper options Cadenza needs are now part of it
+  ([open-mpc/mpc-vst-plugins#1223](https://github.com/open-mpc/mpc-vst-plugins/pull/1223),
+  [open-mpc/mpc-vst-plugins#1273](https://github.com/open-mpc/mpc-vst-plugins/pull/1273)), for any plugin built with it:
+  fewer screen redraws while playing and options read back right, on request; and, by default since #1273, repeated
+  taps on a button that does not light are no longer dropped.
+- **Continuous integration:** every commit builds the plugin for the device, runs the author's offline tests and the
+  branch's own under ASan and UBSan, checks the size budget, runs the compatibility harness, and regenerates the palette
+  table to compare it with the committed one.
+- **Measured on the device:** Cadenza takes at most 34 MB of the MPC One's 2 GB with every page shown
+  ([memory probe](docs/development/device-memory-probe.md)), and a tab switch costs MPC's UI thread 0.1 s on PLAY and up to
+  0.4 s on a dense tab ([tab probe](docs/development/device-tab-probe.md)). The scripts that measure these and run the
+  device checks are in [tools/dev](tools/dev), written for the trimmed BusyBox of MPC OS.
+
+## Coming
+
+In this order ([implementation strategy, §6](docs/development/implementation-strategy.md#6-main-steps)): live and
+preparation tabs, so that the tabs used while playing switch in about 0.17 s; the palette browser; palettes in the bar
+editor; live palette pads, landing at SWITCH AT; turnarounds; the palette walk, a seeded generator over the part's
+palette; pedal voicing and Smooth+; heptatonic scales.
+
+---
 
 # Cadenza 0.28.1
 
