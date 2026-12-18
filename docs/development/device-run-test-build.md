@@ -189,10 +189,9 @@ with the official 0.28.1. If it passes, `versions.json` moves to `0.28.1-cpg.2` 
 **The checklist runner** (since 2026-12-16) walks these checks: `tools/dev/mpc_devcheck.sh`, run on the device as root.
 At each check it shows what to do and what to expect; answer `y` (passed), `n` (failed) or `s` (skipped), a note after
 it if you like, and `q` ends early. It records which Cadenza is installed (the plugin folder, its `plugin.json` version,
-the `.so`'s md5) and, while House 124 plays, counts the notes Cadenza sends on each MIDI channel for ten seconds if the
-device has `aseqdump` (alsa-utils). A stock MPC has none (the owner's MPC One, 2026-12-18): that check is then judged by
-ear, and the runner says so. It reads the device and writes nothing but its log, `/tmp/mpc-devcheck.md`: a table
-ready to paste here.
+the `.so`'s md5). It reads the device and writes nothing but its log, `/tmp/mpc-devcheck.md`: a table ready to paste
+here. Every check is judged by eye and ear: MPC OS has no tool to listen to Cadenza's MIDI port (no alsa-utils on the
+owner's MPC One, 2026-12-18).
 
 ```bash
 scp tools/dev/mpc_devcheck.sh root@<mpc-ip>:/tmp/
