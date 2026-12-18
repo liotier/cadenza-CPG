@@ -2,7 +2,8 @@
 # The device-run checklist (docs/development/device-run-test-build.md), run ON the device as root over SSH. It walks a checklist: for
 # each check it shows what to do and what to expect; you do it on the MPC and answer y (passed), n (failed) or s (skipped), optionally
 # followed by a note on the same line ("n the drawer restarted twice"). It records which Cadenza is installed (the plugin folder, its
-# plugin.json version, the .so's md5) and, where a check plays and aseqdump (alsa-utils) is there, the notes Cadenza sends per MIDI
+# plugin.json version, the .so's md5) and, where a check plays and aseqdump (alsa-utils, absent from a stock MPC: the owner's MPC One
+# has none) is there, the notes Cadenza sends per MIDI
 # channel for ten seconds. The results go to the terminal and to /tmp/mpc-devcheck.md as a table to paste into the document. It reads
 # the device and writes nothing but its log; it never touches MPC or its files.
 #   scp tools/dev/mpc_devcheck.sh root@<mpc>:/tmp/ && ssh -t root@<mpc> sh /tmp/mpc_devcheck.sh [CHECKLIST]
@@ -71,10 +72,12 @@ while IFS='|' read -r id what expect auto <&3; do
   n=$((n + 1))
   printf '\n[%d/%d] %s\n  do:     %s\n  expect: %s\n' "$n" "$total" "$id" "$what" "$expect" >&2
   extra=""
-  if [ "$auto" = midi ]; then
+  if [ "$auto" = midi ] && command -v aseqdump >/dev/null 2>&1; then
     printf '  Enter when it plays: the probe listens for ten seconds ' >&2
     IFS= read -r _ || break
     extra=$(midi); echo "  $extra" >&2
+  elif [ "$auto" = midi ]; then
+    echo "  (no aseqdump on this device, as on a stock MPC: judge it by ear)" >&2
   fi
   while :; do
     printf '  result (y / n / s, then a note if you like): ' >&2
